@@ -2,7 +2,19 @@
 
 O Remetente mostra quem enviou uma mensagem e quais domínios aparecem nos links. Se alguém usar o nome de um contato confirmado com um endereço novo ou se o texto de um link mostrar um domínio diferente do destino, você verá um aviso ao lado do remetente.
 
-A extensão roda no Gmail para computador, em navegadores baseados no Chromium 120 ou posterior. A instalação padrão consulta apenas o próprio Gmail. Nenhuma conta adicional, chave de API ou servidor é necessário.
+A extensão roda no Gmail para computador, em navegadores baseados no Chromium 120 ou posterior. A instalação padrão consulta apenas o Gmail e dispensa chave de API ou servidor próprio.
+
+## Arquitetura cliente-servidor
+
+![O Gmail fornece os dados da mensagem à extensão. Um servidor opcional reúne listas públicas e as fornece à extensão. A análise acontece no navegador.](docs/arquitetura.svg)
+
+**Ao abrir uma mensagem**, a extensão lê o remetente e os links no Gmail e consulta os cabeçalhos da mensagem original. O navegador faz as verificações e exibe os alertas sem abrir os links.
+
+**O servidor opcional** baixa e valida duas listas públicas a cada quatro horas. Uma reúne domínios associados a phishing e a outra, serviços de e-mail descartável. As listas não estão incluídas no repositório.
+
+Para usar essas listas, [configure a extensão para acessar seu servidor](server/README.md). Ela baixa as duas listas completas por HTTPS em um único arquivo (`GET /v1/feeds.json`). A atualização independe das mensagens que você abre.
+
+Se um link aponta para `loja.example`, por exemplo, a extensão procura esse domínio na lista de phishing salva no navegador. O servidor não recebe o domínio consultado, o remetente nem a mensagem. Se ficar fora do ar, a extensão continua usando a última cópia disponível.
 
 ## Instalação
 
@@ -31,10 +43,6 @@ A instalação é manual. Após atualizar os arquivos, recarregue a extensão e 
 O script de conteúdo tem acesso à página do Gmail. Lê os dados do remetente, textos e URLs dos links e consulta [Mostrar original](https://support.google.com/mail/answer/29436?hl=pt-BR) com a sessão do próprio Gmail. A leitura da resposta para ao encontrar o fim dos cabeçalhos ou atingir 1 MiB. A resposta pode incluir parte do corpo. O script descarta o texto bruto e mantém em memória na aba os campos de análise de até 150 mensagens. O processamento ocorre no navegador, sem telemetria ou histórico persistente de mensagens.
 
 A extensão interpreta o primeiro campo Authentication-Results quando identificado como mx.google.com. Não recalcula assinaturas. O indicador depende do HTML e de uma rota interna do Gmail, que podem mudar. Se aparecer **Tentar novamente**, a consulta ao original falhou. A análise local dos links e do endereço continua disponível. O popup também aceita cabeçalhos colados manualmente.
-
-## Listas opcionais
-
-Quem quiser consultar bases de phishing e e-mails descartáveis pode hospedar o [serviço de listas](server/README.md). Essa configuração exige uma cópia local da extensão com permissão para acessar um único servidor. O navegador baixa as listas completas independentemente das mensagens abertas. Não há listas de terceiros incluídas no repositório.
 
 ## Desenvolvimento
 
