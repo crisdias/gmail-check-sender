@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remetente</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header><img src="48.png" alt="" width="36" height="36"><h1>Remetente</h1></header>
+<main>
+<p>Para ver a análise no Gmail, clique no aviso ao lado do remetente.</p>
+<form id="inspect">
+<label for="headers">Endereço ou cabeçalhos</label>
+<textarea id="headers" rows="3" maxlength="262148" spellcheck="false" autocomplete="off" placeholder="Nome &lt;email@exemplo.com&gt;"></textarea>
+<small>A extensão consulta o original automaticamente no Gmail. Este campo é para consultas manuais.</small>
+<div class="line"><button id="analyze">Analisar</button><button class="lite" type="reset">Limpar</button></div>
+</form>
+<div id="result" aria-live="polite"></div>
+<details>
+<summary>Contatos confirmados <span id="count"></span></summary>
+<p>Confirme só nomes e endereços que você verificou por outro canal. Avisaremos quando o mesmo nome aparecer com outro endereço.</p>
+<div id="contacts"></div>
+</details>
+<footer>
+<div class="line"><strong>Listas de domínios</strong><button hidden id="refresh" class="lite">Atualizar</button></div>
+<small id="status" aria-live="polite">Verificando a cópia local…</small>
+<small>A análise é local. As listas são opcionais.</small>
+</footer>
+</main>
+<script src="gmail.js"></script><script src="view.js"></script><script src="popup.js"></script>
+</body>
+</html>

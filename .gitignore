@@ -1,0 +1,10 @@
+dist/
+build-local/
+__pycache__/
+node_modules/
+*.log
+*.zip
+*.pem
+*.key
+.env
+.env.*

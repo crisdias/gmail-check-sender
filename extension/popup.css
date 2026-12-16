@@ -1,0 +1,20 @@
+*{box-sizing:border-box}
+body{font:14px/1.45 Arial,sans-serif;color:#202124;margin:0;width:360px;background:white;overflow-wrap:anywhere}
+header,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:12px 16px;border-bottom:1px solid #dadce0}
+header img{width:21px;height:21px}
+h1{font-size:16px;margin:0 auto 0 0}
+main{padding:0 16px 12px}
+label,summary,.address,strong,.verdict{font-weight:600}
+.address,small{display:block;margin:6px 0}
+textarea{display:block;width:100%;margin:7px 0;padding:8px;font:13px/1.4 monospace;border:1px solid #aaaeb4;border-radius:3px;resize:vertical}
+button,summary{cursor:pointer}
+button{font:14px Arial,sans-serif;padding:7px 13px;border-radius:4px;border:1px solid #185abc;color:white;background:#185abc}
+button:disabled{opacity:.6;cursor:wait}
+.lite{background:none;color:#185abc;padding:5px 0;border:none}
+.lite:hover{text-decoration:underline}
+small,.meta{font-size:13px;color:#5f6368}
+form .line{margin-top:10px;justify-content:flex-start;gap:18px}
+footer,details,#result:not(:empty){border-top:1px solid #dadce0;padding-top:12px;margin-top:14px}
+.finding p{margin:2px 0 8px;color:#35383c}
+.danger{color:#b3261e}.caution{color:#854905}.neutral{color:#52606d}

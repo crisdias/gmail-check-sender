@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Remetente</title>
+<link rel="icon" href="48.png">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header>
+  <img src="48.png" width="22" height="22" alt="">
+  <h1>Remetente</h1>
+  <a href="remetente.zip" download>Baixar extensão</a>
+</header>
+<main>
+  <nav aria-label="Mensagens de exemplo">
+    <h2>Mensagens de exemplo</h2>
+    <button aria-pressed="true"><b>Netflix</b><time>10:42</time><span>Atualize sua forma de pagamento</span></button>
+    <button aria-pressed="false"><b>Lia Torres</b><time>09:15</time><span>Alteração dos dados bancários</span></button>
+    <button aria-pressed="false"><b>Lia Torres</b><time>Ontem</time><span>Reunião de sexta</span></button>
+  </nav>
+  <article>
+    <h2 id="subject"></h2>
+    <div class="sender"><strong id="name"></strong> <span id="from"></span></div>
+    <details open id="analysis">
+      <summary id="verdict"></summary>
+      <div id="result"></div>
+    </details>
+    <p id="body"></p>
+    <u id="fakeLink"></u>
+  </article>
+</main>
+<footer>
+<details><summary>Como instalar no Chromium</summary>
+<ol>
+<li>Baixe o ZIP e extraia os arquivos em uma pasta permanente.</li>
+<li>Em <code>chrome://extensions</code>, ative o modo do desenvolvedor e escolha <strong>Carregar sem compactação</strong>.</li>
+<li>Selecione a pasta com o <code>manifest.json</code>, recarregue o Gmail e abra uma mensagem.</li>
+</ol>
+<p>Os exemplos usam um contato fictício e as regras locais. O uso de listas externas é opcional.</p>
+</details>
+</footer>
+<script src="engine.js"></script><script src="view.js"></script><script src="demo.js"></script>
+</body></html>
